@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">StressSense</string>
+    
+    <!-- Accessibility Service -->
+    <string name="accessibility_service_description">StressSense utiliza este servicio para analizar patrones de tipeo y detectar indicadores de estrés. Los datos se almacenan localmente y no se comparten con terceros.</string>
+    
+    <!-- General -->
+    <string name="greeting_morning">Buenos días</string>
+    <string name="greeting_afternoon">Buenas tardes</string>
+    <string name="greeting_evening">Buenas noches</string>
+    
+    <!-- Stress Levels -->
+    <string name="stress_low">Bajo</string>
+    <string name="stress_medium">Medio</string>
+    <string name="stress_high">Alto</string>
+    <string name="stress_critical">Crítico</string>
+    
+    <!-- Navigation -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_stats">Estadísticas</string>
+    <string name="nav_chat">Chat</string>
+    <string name="nav_advice">Consejos</string>
+    <string name="nav_settings">Ajustes</string>
+    
+    <!-- Chatbot -->
+    <string name="chatbot_name">Serena</string>
+    <string name="chatbot_subtitle">Asistente de bienestar</string>
+    <string name="chatbot_placeholder">Escribe un mensaje…</string>
+    
+    <!-- Permissions -->
+    <string name="permission_usage_stats_title">Estadísticas de uso</string>
+    <string name="permission_usage_stats_desc">Necesitamos acceso a las estadísticas de uso para analizar patrones de comportamiento digital.</string>
+    <string name="permission_notifications_title">Acceso a notificaciones</string>
+    <string name="permission_notifications_desc">Nos permite analizar la frecuencia e interacción con notificaciones.</string>
+    <string name="permission_accessibility_title">Servicio de accesibilidad</string>
+    <string name="permission_accessibility_desc">Utilizado para analizar patrones de tipeo de forma segura y privada.</string>
+    
+    <!-- Privacy -->
+    <string name="privacy_notice">Todos los datos se almacenan localmente en tu dispositivo. No compartimos información con terceros.</string>
+</resources>
