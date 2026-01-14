@@ -1,8 +1,5 @@
 package com.example.stresssense.domain.model
 
-/**
- * Result of stress analysis containing level, score, and contributing factors
- */
 data class StressAnalysisResult(
     val timestamp: Long = System.currentTimeMillis(),
     val stressLevel: StressLevel,
@@ -12,9 +9,6 @@ data class StressAnalysisResult(
     val recommendations: List<String> = emptyList()
 )
 
-/**
- * Individual factors contributing to stress level
- */
 data class StressFactor(
     val type: StressFactorType,
     val contribution: Float, // 0.0-1.0 how much this factor contributes
@@ -23,9 +17,6 @@ data class StressFactor(
     val description: String
 )
 
-/**
- * Types of stress contributing factors
- */
 enum class StressFactorType(val displayName: String, val weight: Float) {
     EXCESSIVE_SCREEN_TIME("Tiempo de pantalla excesivo", 0.15f),
     HIGH_UNLOCK_FREQUENCY("Alta frecuencia de desbloqueos", 0.10f),
@@ -37,18 +28,12 @@ enum class StressFactorType(val displayName: String, val weight: Float) {
     IRREGULAR_PATTERNS("Patrones de uso irregulares", 0.10f)
 }
 
-/**
- * Historical stress data point for graphs
- */
 data class StressDataPoint(
     val timestamp: Long,
     val stressScore: Int,
     val stressLevel: StressLevel
 )
 
-/**
- * Summary of stress over a period
- */
 data class StressSummary(
     val period: String, // "daily", "weekly", "monthly"
     val averageScore: Float,
@@ -59,9 +44,6 @@ data class StressSummary(
     val trendDirection: TrendDirection
 )
 
-/**
- * Trend direction for stress evolution
- */
 enum class TrendDirection(val displayName: String) {
     IMPROVING("Mejorando"),
     STABLE("Estable"),

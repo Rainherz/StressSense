@@ -15,9 +15,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * UI State for Advice Screen
- */
 data class AdviceUiState(
     val isLoading: Boolean = true,
     val adviceCollection: AdviceCollection? = null,

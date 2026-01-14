@@ -16,11 +16,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * Accessibility Service for analyzing typing patterns
- * Tracks typing speed, error rate (backspaces), and rhythm
- * Requires BIND_ACCESSIBILITY_SERVICE permission
- */
 @AndroidEntryPoint
 class TypingAnalyzerService : AccessibilityService() {
 
@@ -172,9 +167,6 @@ class TypingAnalyzerService : AccessibilityService() {
     }
 
     companion object {
-        /**
-         * Check if accessibility service is enabled
-         */
         fun isAccessibilityEnabled(context: android.content.Context): Boolean {
             val accessibilityManager = context.getSystemService(
                 android.content.Context.ACCESSIBILITY_SERVICE

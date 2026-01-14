@@ -1,8 +1,5 @@
 package com.example.stresssense.core.constants
 
-/**
- * Application-wide constants
- */
 object AppConstants {
     // Night hours definition (12 AM - 6 AM)
     const val NIGHT_START_HOUR = 0

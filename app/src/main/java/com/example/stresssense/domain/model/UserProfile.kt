@@ -1,8 +1,5 @@
 package com.example.stresssense.domain.model
 
-/**
- * User profile and preferences
- */
 data class UserProfile(
     val id: String = "default",
     val name: String = "",
@@ -11,9 +8,6 @@ data class UserProfile(
     val createdAt: Long = System.currentTimeMillis()
 )
 
-/**
- * User configurable settings
- */
 data class UserSettings(
     val dataCollectionEnabled: Boolean = true,
     val screenUsageTrackingEnabled: Boolean = true,

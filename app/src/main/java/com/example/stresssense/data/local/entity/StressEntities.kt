@@ -7,9 +7,6 @@ import androidx.room.TypeConverters
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
-/**
- * Room entity for storing stress analysis results
- */
 @Entity(tableName = "stress_results")
 data class StressResultEntity(
     @PrimaryKey(autoGenerate = true)
@@ -22,9 +19,6 @@ data class StressResultEntity(
     val recommendationsJson: String // JSON serialized recommendations
 )
 
-/**
- * Room entity for screen usage events
- */
 @Entity(tableName = "screen_usage_events")
 data class ScreenUsageEventEntity(
     @PrimaryKey(autoGenerate = true)
@@ -34,9 +28,6 @@ data class ScreenUsageEventEntity(
     val sessionDurationMs: Long = 0
 )
 
-/**
- * Room entity for notification events
- */
 @Entity(tableName = "notification_events")
 data class NotificationEventEntity(
     @PrimaryKey(autoGenerate = true)
@@ -50,9 +41,6 @@ data class NotificationEventEntity(
     val wasIgnored: Boolean = false
 )
 
-/**
- * Room entity for typing sessions
- */
 @Entity(tableName = "typing_sessions")
 data class TypingSessionEntity(
     @PrimaryKey(autoGenerate = true)
@@ -64,9 +52,6 @@ data class TypingSessionEntity(
     val averageIntervalMs: Long
 )
 
-/**
- * Room entity for app usage snapshots
- */
 @Entity(tableName = "app_usage")
 data class AppUsageEntity(
     @PrimaryKey(autoGenerate = true)
@@ -80,9 +65,6 @@ data class AppUsageEntity(
     val lastUsed: Long
 )
 
-/**
- * Room entity for chat messages
- */
 @Entity(tableName = "chat_messages")
 data class ChatMessageEntity(
     @PrimaryKey
@@ -94,9 +76,6 @@ data class ChatMessageEntity(
     val status: String // "SENDING", "SENT", "ERROR"
 )
 
-/**
- * Room entity for advice
- */
 @Entity(tableName = "advice")
 data class AdviceEntity(
     @PrimaryKey
@@ -111,9 +90,6 @@ data class AdviceEntity(
     val createdAt: Long
 )
 
-/**
- * Type converters for Room
- */
 class Converters {
     private val gson = Gson()
 

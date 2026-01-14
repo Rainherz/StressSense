@@ -2,9 +2,6 @@ package com.example.stresssense.domain.model
 
 import java.util.UUID
 
-/**
- * Personalized advice generated based on stress level
- */
 data class Advice(
     val id: String = UUID.randomUUID().toString(),
     val title: String,
@@ -17,9 +14,6 @@ data class Advice(
     val timestamp: Long = System.currentTimeMillis()
 )
 
-/**
- * Categories of advice
- */
 enum class AdviceCategory(val displayName: String, val icon: String) {
     BREATHING("Respiración", "air"),
     ACTIVE_BREAK("Pausa Activa", "fitness_center"),
@@ -33,9 +27,6 @@ enum class AdviceCategory(val displayName: String, val icon: String) {
     NUTRITION("Nutrición", "restaurant")
 }
 
-/**
- * Collection of advice for a stress level
- */
 data class AdviceCollection(
     val stressLevel: StressLevel,
     val primaryAdvice: Advice,

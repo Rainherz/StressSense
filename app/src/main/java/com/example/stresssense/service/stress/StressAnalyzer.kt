@@ -9,44 +9,26 @@ import com.example.stresssense.domain.model.StressLevel
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * StressAnalyzer - Main module for stress level detection
- * 
- * This module receives phenotyping metrics, normalizes them,
- * applies heuristic rules and a basic AI model to determine stress level.
- * 
- * OUTPUT: StressLevel (LOW, MEDIUM, HIGH, CRITICAL) with score 0-100
- */
 @Singleton
 class StressAnalyzer @Inject constructor() {
 
-    /**
-     * Analyze stress from phenotyping metrics
-     * 
-     * ALGORITHM:
-     * 1. Normalize all metrics to 0-1 scale
-     * 2. Apply heuristic rules based on research thresholds
-     * 3. Calculate weighted score
-     * 4. Apply ML-inspired adjustments
-     * 5. Return stress level with contributing factors
-     */
     fun analyze(metrics: PhenotypingMetrics): StressAnalysisResult {
         val normalizer = MetricsNormalizer()
         val heuristicsEngine = HeuristicRulesEngine()
 
-        // Step 1: Normalize metrics
+        // Normalize metrics
         val normalizedMetrics = normalizer.normalize(metrics)
 
-        // Step 2: Apply heuristic rules
+        // Apply heuristic rules
         val factors = heuristicsEngine.evaluate(metrics, normalizedMetrics)
 
-        // Step 3: Calculate weighted score
+        // Calculate weighted score
         val baseScore = calculateWeightedScore(factors)
 
-        // Step 4: Apply ML-inspired adjustments
+        // Apply ML-inspired adjustments
         val adjustedScore = applyMLAdjustments(baseScore, normalizedMetrics, metrics)
 
-        // Step 5: Determine level and generate result
+        // Determine level and generate result
         val stressLevel = StressLevel.fromScore(adjustedScore)
         val confidence = calculateConfidence(factors, metrics)
 
@@ -75,14 +57,6 @@ class StressAnalyzer @Inject constructor() {
         } else 0
     }
 
-    /**
-     * Apply ML-inspired adjustments based on pattern detection
-     * 
-     * This simulates what a trained model would do:
-     * - Detect anomaly patterns
-     * - Consider time-of-day effects
-     * - Account for usage spikes
-     */
     private fun applyMLAdjustments(
         baseScore: Int,
         normalized: NormalizedMetrics,

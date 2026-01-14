@@ -14,9 +14,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * UI State for ChatBot Screen
- */
 data class ChatBotUiState(
     val messages: List<ChatMessage> = emptyList(),
     val currentMessage: String = "",

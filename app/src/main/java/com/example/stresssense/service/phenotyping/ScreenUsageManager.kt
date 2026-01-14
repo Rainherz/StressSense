@@ -17,10 +17,6 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Manager for collecting screen usage and app usage statistics
- * Uses UsageStatsManager API
- */
 @Singleton
 class ScreenUsageManager @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -34,9 +30,6 @@ class ScreenUsageManager @Inject constructor(
         context.packageManager
     }
 
-    /**
-     * Check if usage stats permission is granted
-     */
     fun hasUsageStatsPermission(): Boolean {
         val usageStats = usageStatsManager?.queryUsageStats(
             UsageStatsManager.INTERVAL_DAILY,
@@ -46,9 +39,6 @@ class ScreenUsageManager @Inject constructor(
         return usageStats?.isNotEmpty() == true
     }
 
-    /**
-     * Collect screen usage metrics for a time range
-     */
     suspend fun getScreenUsageMetrics(
         startTime: Long = DateTimeUtils.getStartOfDay(),
         endTime: Long = System.currentTimeMillis()
@@ -111,9 +101,6 @@ class ScreenUsageManager @Inject constructor(
         )
     }
 
-    /**
-     * Record a screen event (called by broadcast receiver)
-     */
     suspend fun recordScreenEvent(eventType: String, timestamp: Long = System.currentTimeMillis()) {
         withContext(Dispatchers.IO) {
             phenotypingDao.insertScreenEvent(
@@ -125,9 +112,6 @@ class ScreenUsageManager @Inject constructor(
         }
     }
 
-    /**
-     * Get app usage statistics for a time range
-     */
     suspend fun getAppUsage(
         startTime: Long = DateTimeUtils.getStartOfDay(),
         endTime: Long = System.currentTimeMillis()
@@ -159,9 +143,6 @@ class ScreenUsageManager @Inject constructor(
             .sortedByDescending { it.usageTimeMs }
     }
 
-    /**
-     * Get human-readable app name from package name
-     */
     private fun getAppName(packageName: String): String {
         // First try to get from PackageManager
         try {
@@ -179,9 +160,6 @@ class ScreenUsageManager @Inject constructor(
         return knownApps[packageName] ?: extractAppNameFromPackage(packageName)
     }
 
-    /**
-     * Extract a readable name from package name as last resort
-     */
     private fun extractAppNameFromPackage(packageName: String): String {
         // Get last part of package name and capitalize
         val parts = packageName.split(".")
@@ -191,9 +169,7 @@ class ScreenUsageManager @Inject constructor(
     }
 
     companion object {
-        /**
-         * Mapping of known package names to friendly app names
-         */
+
         private val knownApps = mapOf(
             // Social Media
             "com.facebook.katana" to "Facebook",
@@ -260,9 +236,6 @@ class ScreenUsageManager @Inject constructor(
         )
     }
 
-    /**
-     * Get top N most used apps
-     */
     suspend fun getTopApps(
         limit: Int = 10,
         startTime: Long = DateTimeUtils.getStartOfDay(),
@@ -271,9 +244,6 @@ class ScreenUsageManager @Inject constructor(
         return getAppUsage(startTime, endTime).take(limit)
     }
 
-    /**
-     * Save app usage snapshot to database
-     */
     suspend fun saveAppUsageSnapshot() = withContext(Dispatchers.IO) {
         val today = DateTimeUtils.getStartOfDay()
         val appUsage = getAppUsage(today)
@@ -293,10 +263,6 @@ class ScreenUsageManager @Inject constructor(
         phenotypingDao.insertAppUsageList(entities)
     }
 
-    /**
-     * Categorize an app based on its package name
-     * This is a simplified categorization - in production, use Play Store API
-     */
     private fun categorizeApp(packageName: String): AppCategory {
         return when {
             // Social Media

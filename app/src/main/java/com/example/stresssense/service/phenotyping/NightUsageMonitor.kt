@@ -15,10 +15,7 @@ import java.time.ZoneId
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Monitor for tracking night-time device usage (12 AM - 6 AM)
- * Night usage is a key indicator of sleep disruption and stress
- */
+
 @Singleton
 class NightUsageMonitor @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -26,9 +23,6 @@ class NightUsageMonitor @Inject constructor(
     private val screenUsageManager: ScreenUsageManager
 ) {
 
-    /**
-     * Get night usage metrics for today (last night 12 AM - 6 AM)
-     */
     suspend fun getNightUsageMetrics(): NightUsageMetrics = withContext(Dispatchers.IO) {
         val today = LocalDate.now()
         
@@ -119,18 +113,11 @@ class NightUsageMonitor @Inject constructor(
         )
     }
 
-    /**
-     * Check if user had significant night usage
-     * Returns true if active time > 30 minutes during night hours
-     */
     suspend fun hasSignificantNightUsage(): Boolean {
         val metrics = getNightUsageMetrics()
         return metrics.activeTimeMs > 30 * 60 * 1000 // 30 minutes
     }
 
-    /**
-     * Get night usage trend for the last N days
-     */
     suspend fun getNightUsageTrend(days: Int = 7): List<NightUsageMetrics> = 
         withContext(Dispatchers.IO) {
             val result = mutableListOf<NightUsageMetrics>()

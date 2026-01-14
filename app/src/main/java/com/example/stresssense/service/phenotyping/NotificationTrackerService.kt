@@ -16,10 +16,6 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 import javax.inject.Inject
 
-/**
- * Service that listens to all notifications and tracks interaction patterns
- * Requires BIND_NOTIFICATION_LISTENER_SERVICE permission
- */
 @AndroidEntryPoint
 class NotificationTrackerService : NotificationListenerService() {
 
@@ -44,9 +40,6 @@ class NotificationTrackerService : NotificationListenerService() {
         serviceScope.cancel()
     }
 
-    /**
-     * Called when a notification is posted
-     */
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
         sbn ?: return
 
@@ -80,9 +73,6 @@ class NotificationTrackerService : NotificationListenerService() {
         }
     }
 
-    /**
-     * Called when a notification is removed (dismissed or opened)
-     */
     override fun onNotificationRemoved(sbn: StatusBarNotification?, rankingMap: RankingMap?, reason: Int) {
         sbn ?: return
 
@@ -116,9 +106,6 @@ class NotificationTrackerService : NotificationListenerService() {
         }
     }
 
-    /**
-     * Categorize notification based on category and package name
-     */
     private fun categorizeNotification(category: String?, packageName: String): String {
         return when {
             category == Notification.CATEGORY_MESSAGE ||
@@ -145,9 +132,6 @@ class NotificationTrackerService : NotificationListenerService() {
     }
 
     companion object {
-        /**
-         * Check if notification listener service is enabled
-         */
         fun isNotificationAccessEnabled(context: android.content.Context): Boolean {
             val enabledListeners = android.provider.Settings.Secure.getString(
                 context.contentResolver,

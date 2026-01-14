@@ -16,9 +16,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * UI State for Home Screen
- */
 data class HomeUiState(
     val isLoading: Boolean = true,
     val stressResult: StressAnalysisResult? = null,

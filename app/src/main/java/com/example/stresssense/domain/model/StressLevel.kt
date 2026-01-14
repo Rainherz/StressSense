@@ -1,8 +1,5 @@
 package com.example.stresssense.domain.model
 
-/**
- * Represents the stress level categories
- */
 enum class StressLevel(val value: Int, val displayName: String, val description: String) {
     LOW(0, "Bajo", "Tu nivel de estrés está bajo control. ¡Sigue así!"),
     MEDIUM(1, "Medio", "Notas algo de estrés. Considera tomar un descanso."),

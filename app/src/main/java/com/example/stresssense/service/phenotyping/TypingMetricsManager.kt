@@ -10,18 +10,12 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Manager for aggregating and analyzing typing metrics
- */
 @Singleton
 class TypingMetricsManager @Inject constructor(
     @ApplicationContext private val context: Context,
     private val phenotypingDao: PhenotypingDao
 ) {
 
-    /**
-     * Get typing metrics for a time range
-     */
     suspend fun getTypingMetrics(
         startTime: Long = DateTimeUtils.getStartOfDay(),
         endTime: Long = System.currentTimeMillis()
@@ -64,9 +58,6 @@ class TypingMetricsManager @Inject constructor(
         )
     }
 
-    /**
-     * Get typing speed trend for the last N days
-     */
     suspend fun getTypingSpeedTrend(days: Int = 7): List<Float> = withContext(Dispatchers.IO) {
         val result = mutableListOf<Float>()
         val now = System.currentTimeMillis()
@@ -83,9 +74,6 @@ class TypingMetricsManager @Inject constructor(
         result
     }
 
-    /**
-     * Get error rate trend for the last N days
-     */
     suspend fun getErrorRateTrend(days: Int = 7): List<Float> = withContext(Dispatchers.IO) {
         val result = mutableListOf<Float>()
         val now = System.currentTimeMillis()
@@ -102,10 +90,6 @@ class TypingMetricsManager @Inject constructor(
         result
     }
 
-    /**
-     * Analyze typing behavior for stress indicators
-     * Returns a stress contribution score (0.0 - 1.0)
-     */
     suspend fun analyzeTypingForStress(): Float = withContext(Dispatchers.IO) {
         val metrics = getTypingMetrics()
 
@@ -126,9 +110,6 @@ class TypingMetricsManager @Inject constructor(
         (errorContribution + speedContribution + rhythmContribution).coerceIn(0f, 1f)
     }
 
-    /**
-     * Check if accessibility service is enabled for typing analysis
-     */
     fun isTypingAnalysisEnabled(): Boolean {
         return TypingAnalyzerService.isAccessibilityEnabled(context)
     }

@@ -10,18 +10,12 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Manager for aggregating and analyzing notification metrics
- */
 @Singleton
 class NotificationMetricsManager @Inject constructor(
     @ApplicationContext private val context: Context,
     private val phenotypingDao: PhenotypingDao
 ) {
 
-    /**
-     * Get notification metrics for a time range
-     */
     suspend fun getNotificationMetrics(
         startTime: Long = DateTimeUtils.getStartOfDay(),
         endTime: Long = System.currentTimeMillis()
@@ -62,9 +56,6 @@ class NotificationMetricsManager @Inject constructor(
         )
     }
 
-    /**
-     * Record a new notification event
-     */
     suspend fun recordNotificationEvent(
         packageName: String,
         category: String,
@@ -83,9 +74,6 @@ class NotificationMetricsManager @Inject constructor(
         )
     }
 
-    /**
-     * Record notification interaction (opened or ignored)
-     */
     suspend fun recordNotificationInteraction(
         notificationId: String,
         responseTimeMs: Long,
@@ -98,9 +86,6 @@ class NotificationMetricsManager @Inject constructor(
         }
     }
 
-    /**
-     * Get notification count per hour for today
-     */
     suspend fun getNotificationFrequency(): Map<Int, Int> = withContext(Dispatchers.IO) {
         val startOfDay = DateTimeUtils.getStartOfDay()
         val events = phenotypingDao.getNotificationEventsInRange(
@@ -116,9 +101,6 @@ class NotificationMetricsManager @Inject constructor(
         }.mapValues { it.value.size }
     }
 
-    /**
-     * Get apps that send the most notifications
-     */
     suspend fun getTopNotificationApps(limit: Int = 5): List<Pair<String, Int>> = 
         withContext(Dispatchers.IO) {
             val startOfDay = DateTimeUtils.getStartOfDay()
@@ -127,9 +109,6 @@ class NotificationMetricsManager @Inject constructor(
                 .map { it.packageName to it.count }
         }
 
-    /**
-     * Check if notification access is enabled
-     */
     fun isNotificationAccessEnabled(): Boolean {
         return NotificationTrackerService.isNotificationAccessEnabled(context)
     }

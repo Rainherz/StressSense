@@ -9,17 +9,11 @@ import com.example.stresssense.domain.repository.PhenotypingRepository
 import com.example.stresssense.domain.repository.StressRepository
 import javax.inject.Inject
 
-/**
- * Use case for analyzing stress based on phenotyping metrics
- */
 class AnalyzeStressUseCase @Inject constructor(
     private val phenotypingRepository: PhenotypingRepository,
     private val stressRepository: StressRepository
 ) {
 
-    /**
-     * Analyze current stress level based on latest metrics
-     */
     suspend operator fun invoke(): StressAnalysisResult {
         val metrics = phenotypingRepository.getLatestMetrics()
         val result = analyzeMetrics(metrics)
@@ -27,9 +21,6 @@ class AnalyzeStressUseCase @Inject constructor(
         return result
     }
 
-    /**
-     * Analyze stress from specific metrics
-     */
     fun analyzeMetrics(metrics: PhenotypingMetrics): StressAnalysisResult {
         val factors = mutableListOf<StressFactor>()
         var totalWeightedScore = 0f

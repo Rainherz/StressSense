@@ -9,20 +9,13 @@ import com.example.stresssense.domain.model.StressLevel
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * AIAdviceGenerator - Generates personalized advice using AI
- * 
- * This module uses Gemini API to generate context-aware recommendations
- * based on the user's stress level and behavioral patterns.
- */
+
 @Singleton
 class AIAdviceGenerator @Inject constructor(
     private val geminiClient: GeminiClient
 ) {
 
-    /**
-     * Generate personalized advice based on stress analysis result
-     */
+
     suspend fun generateAdvice(
         stressResult: StressAnalysisResult,
         metrics: PhenotypingMetrics? = null
@@ -43,9 +36,7 @@ class AIAdviceGenerator @Inject constructor(
         }
     }
 
-    /**
-     * Generate specific advice for a category
-     */
+
     suspend fun generateCategoryAdvice(
         category: AdviceCategory,
         stressLevel: StressLevel
@@ -72,17 +63,13 @@ class AIAdviceGenerator @Inject constructor(
         }
     }
 
-    /**
-     * Analyze patterns and generate insights
-     */
+
     suspend fun analyzePatterns(metrics: PhenotypingMetrics): Result<String> {
         val description = buildMetricsDescription(metrics)
         return geminiClient.analyzePatterns(description)
     }
 
-    /**
-     * Build context description for AI
-     */
+
     private fun buildContextDescription(
         stressResult: StressAnalysisResult,
         metrics: PhenotypingMetrics?
@@ -122,9 +109,7 @@ class AIAdviceGenerator @Inject constructor(
         return sb.toString()
     }
 
-    /**
-     * Build metrics description for pattern analysis
-     */
+
     private fun buildMetricsDescription(metrics: PhenotypingMetrics): String {
         val sb = StringBuilder()
 
@@ -193,9 +178,6 @@ class AIAdviceGenerator @Inject constructor(
         }
     }
 
-    /**
-     * Parse AI response into Advice objects
-     */
     private fun parseAdviceResponse(
         responseText: String,
         stressLevel: StressLevel
@@ -269,9 +251,7 @@ class AIAdviceGenerator @Inject constructor(
         }
     }
 
-    /**
-     * Infer category from advice title
-     */
+
     private fun inferCategory(title: String): AdviceCategory {
         val lower = title.lowercase()
         return when {

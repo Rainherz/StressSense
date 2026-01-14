@@ -8,29 +8,14 @@ import com.example.stresssense.domain.model.ScreenUsageMetrics
 import com.example.stresssense.domain.model.TypingMetrics
 import kotlinx.coroutines.flow.Flow
 
-/**
- * Repository interface for phenotyping data operations
- */
 interface PhenotypingRepository {
 
-    /**
-     * Get latest phenotyping metrics
-     */
     suspend fun getLatestMetrics(): PhenotypingMetrics
 
-    /**
-     * Get metrics for a specific time range
-     */
     suspend fun getMetrics(startTime: Long, endTime: Long): List<PhenotypingMetrics>
 
-    /**
-     * Observe metrics in real-time
-     */
     fun observeMetrics(): Flow<PhenotypingMetrics>
 
-    /**
-     * Save new metrics snapshot
-     */
     suspend fun saveMetrics(metrics: PhenotypingMetrics)
 
     // Screen Usage

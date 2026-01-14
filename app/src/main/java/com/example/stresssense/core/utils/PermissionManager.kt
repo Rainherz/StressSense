@@ -12,17 +12,11 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Manager for handling special permissions required by the app
- */
 @Singleton
 class PermissionManager @Inject constructor(
     @ApplicationContext private val context: Context
 ) {
 
-    /**
-     * Check all permissions status
-     */
     fun checkAllPermissions(): PermissionsStatus {
         val usageStats = hasUsageStatsPermission()
         val notifications = hasNotificationListenerPermission()
@@ -38,9 +32,6 @@ class PermissionManager @Inject constructor(
         )
     }
 
-    /**
-     * Check if PACKAGE_USAGE_STATS permission is granted
-     */
     fun hasUsageStatsPermission(): Boolean {
         val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
         val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -60,23 +51,14 @@ class PermissionManager @Inject constructor(
         return mode == AppOpsManager.MODE_ALLOWED
     }
 
-    /**
-     * Check if notification listener permission is granted
-     */
     fun hasNotificationListenerPermission(): Boolean {
         return NotificationTrackerService.isNotificationAccessEnabled(context)
     }
 
-    /**
-     * Check if accessibility service is enabled
-     */
     fun hasAccessibilityPermission(): Boolean {
         return TypingAnalyzerService.isAccessibilityEnabled(context)
     }
 
-    /**
-     * Check if POST_NOTIFICATIONS permission is granted (Android 13+)
-     */
     fun hasPostNotificationsPermission(): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) ==
@@ -86,30 +68,18 @@ class PermissionManager @Inject constructor(
         }
     }
 
-    /**
-     * Get intent to open Usage Stats settings
-     */
     fun getUsageStatsSettingsIntent(): Intent {
         return Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
     }
 
-    /**
-     * Get intent to open Notification Listener settings
-     */
     fun getNotificationListenerSettingsIntent(): Intent {
         return Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
     }
 
-    /**
-     * Get intent to open Accessibility settings
-     */
     fun getAccessibilitySettingsIntent(): Intent {
         return Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
     }
 
-    /**
-     * Get intent to open App Notification settings
-     */
     fun getAppNotificationSettingsIntent(): Intent {
         return Intent().apply {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -122,9 +92,6 @@ class PermissionManager @Inject constructor(
         }
     }
 
-    /**
-     * Get list of missing permissions with descriptions
-     */
     fun getMissingPermissions(): List<PermissionInfo> {
         val missing = mutableListOf<PermissionInfo>()
         val status = checkAllPermissions()
@@ -166,9 +133,6 @@ class PermissionManager @Inject constructor(
     }
 }
 
-/**
- * Types of special permissions
- */
 enum class PermissionType {
     USAGE_STATS,
     NOTIFICATION_LISTENER,
@@ -176,9 +140,6 @@ enum class PermissionType {
     POST_NOTIFICATIONS
 }
 
-/**
- * Information about a permission
- */
 data class PermissionInfo(
     val type: PermissionType,
     val title: String,

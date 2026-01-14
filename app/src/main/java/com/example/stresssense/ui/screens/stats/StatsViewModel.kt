@@ -18,9 +18,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * UI State for Stats Screen
- */
 data class StatsUiState(
     val isLoading: Boolean = true,
     val selectedPeriod: StatsPeriod = StatsPeriod.WEEKLY,
